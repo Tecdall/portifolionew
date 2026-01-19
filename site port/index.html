@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro C. Martins | Desenvolvedor Front-end & UI/UX</title>
+    <!-- Tailwind CSS para design moderno e robusto -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#003366',
+                        safetyOrange: '#FF8C00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(0, 51, 102, 0.12)',
+                        'orange-glow': '0 10px 25px -5px rgba(255, 140, 0, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.9)), 
+                        url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-nav {
+            background: transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-nav.scrolled {
+            background: rgba(0, 51, 102, 0.98);
+            backdrop-filter: blur(12px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 51, 102, 0.2);
+        }
+        section {
+            scroll-margin-top: 80px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #003366; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF8C00; }
+
+        /* Estilo para link ativo no menu */
+        .nav-link.active {
+            color: #FF8C00;
+        }
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: #FF8C00;
+            margin-top: 2px;
+        }
+
+        /* Timeline Styles */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: #e2e8f0;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* WhatsApp Pulse Animation */
+        @keyframes pulse-orange {
+            0% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 140, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0); }
+        }
+        .animate-pulse-orange {
+            animation: pulse-orange 2s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-safetyOrange selection:text-white">
+
+    <!-- WhatsApp Floating Button -->
+    <div class="fixed bottom-8 right-8 z-[100] group flex items-center">
+        <span class="mr-4 bg-white text-navy font-bold py-2 px-4 rounded-xl shadow-2xl opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none text-sm border border-gray-100">
+            Falar com Pedro
+        </span>
+        <a href="https://wa.me/5588996262802" target="_blank" rel="noopener noreferrer" 
+           class="bg-safetyOrange text-white w-16 h-16 rounded-full flex items-center justify-center shadow-orange-glow animate-pulse-orange hover:scale-110 active:scale-95 transition-all duration-300">
+           <img src="imagem/whatsaap04.png" alt="0">
+            <i data-lucide="message-circle" class="w-8 h-8 fill-current"></i>
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed w-full z-50 py-6 glass-nav text-white">
+        <div class="container mx-auto px-4 lg:px-12 flex justify-between items-center">
+            <a href="#inicio" class="text-2xl font-bold tracking-tighter flex items-center gap-1 nav-brand">
+                PEDRO<span class="text-safetyOrange">C.MARTINS</span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav id="desktop-nav" class="hidden lg:flex items-center space-x-10 font-semibold uppercase text-xs tracking-widest">
+                <a href="#inicio" class="nav-link hover:text-safetyOrange transition-colors">Início</a>
+                <a href="#servicos" class="nav-link hover:text-safetyOrange transition-colors">Serviços</a>
+                <a href="#experiencia" class="nav-link hover:text-safetyOrange transition-colors">Experiência</a>
+                <a href="#projetos" class="nav-link hover:text-safetyOrange transition-colors">Projetos</a>
+                <a href="#contato" class="nav-link hover:text-safetyOrange transition-colors">Contato</a>
+                <a href="https://wa.me/5588996262802" target="_blank" class="bg-safetyOrange hover:bg-orange-600 text-white px-8 py-3 rounded-full flex items-center gap-2 transition-all shadow-lg active:scale-95">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    WhatsApp
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="btn-mobile" class="lg:hidden p-2 text-white hover:text-safetyOrange transition-colors">
+                <i data-lucide="menu" id="icon-menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-navy border-t border-white/10 shadow-2xl py-10 px-8">
+            <nav class="flex flex-col space-y-8 text-center text-lg font-bold uppercase tracking-wider">
+                <a href="#inicio" class="mobile-link text-white">Início</a>
+                <a href="#servicos" class="mobile-link text-white">Serviços</a>
+                <a href="#experiencia" class="mobile-link text-white">Experiência</a>
+                <a href="#projetos" class="mobile-link text-white">Projetos</a>
+                <a href="#contato" class="mobile-link text-white">Contato</a>
+                <hr class="border-white/10">
+                <a href="https://wa.me/5588996262802" class="bg-safetyOrange text-white py-5 rounded-2xl flex justify-center items-center gap-3 font-black text-xl shadow-2xl shadow-safetyOrange/20">
+                    <i data-lucide="phone" class="w-6 h-6"></i> WhatsApp
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl relative">
+            <div class="mb-6 flex justify-center opacity-0 translate-y-4 transition-all duration-700 delay-200 hero-anim" id="hero-badge">
+                <span class="bg-safetyOrange/20 text-safetyOrange font-bold px-5 py-2 rounded-full text-xs border border-safetyOrange/30 tracking-widest uppercase">
+                    Desenvolvedor Front-end
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-7xl font-bold text-white mb-8 leading-[1.1] tracking-tight opacity-0 translate-y-4 transition-all duration-700 delay-300 hero-anim" id="hero-title">
+                Desenvolvedor Front-end <br>
+                 <span class="text-safetyOrange"></span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto font-light leading-relaxed opacity-0 translate-y-4 transition-all duration-700 delay-400 hero-anim" id="hero-text">
+                Construção de interfaces robustas e modernas, responsivas, garantindo a melhor experiência ao usuário.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6 opacity-0 translate-y-4 transition-all duration-700 delay-500 hero-anim" id="hero-btns">
+                <a href="#contato" class="js-scroll-trigger bg-safetyOrange hover:bg-orange-600 text-white text-lg px-14 py-5 rounded-full font-bold transition-all shadow-2xl shadow-safetyOrange/30 hover:-translate-y-1 active:scale-95">
+                    Falar com Pedro
+                </a>
+                <a href="#projetos" class="js-scroll-trigger bg-white/5 border border-white/20 hover:bg-white/10 text-white text-lg px-14 py-5 rounded-full font-bold transition-all backdrop-blur-md">
+                    Ver Portfólio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Differentials -->
+    <section class="py-20 bg-navy relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center justify-center max-w-5xl mx-auto">
+                <div class="flex items-center gap-6 group">
+                    <div class="bg-safetyOrange p-5 rounded-3xl shadow-2xl shadow-safetyOrange/20 transition-all group-hover:rotate-6 group-hover:scale-110">
+                        <i data-lucide="smartphone" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <div class="text-white">
+                        <h3 class="text-2xl font-bold mb-1">Interfaces Responsivas</h3>
+                        <p class="text-gray-400 text-lg">UX fluida em tablets, celulares e desktop.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6 group">
+                    <div class="bg-safetyOrange p-5 rounded-3xl shadow-2xl shadow-safetyOrange/20 transition-all group-hover:rotate-6 group-hover:scale-110">
+                        <i data-lucide="zap" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <div class="text-white">
+                        <h3 class="text-2xl font-bold mb-1">Otimização de API</h3>
+                        <p class="text-gray-400 text-lg">Arquitetura de dados veloz e escalável.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-32 bg-white">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-24">
+                <span class="text-safetyOrange font-black uppercase tracking-widest text-sm mb-4 block">O que eu faço</span>
+                <h2 class="text-4xl md:text-6xl font-bold text-navy mb-6">Serviços Sob Medida</h2>
+                <div class="w-24 h-2 bg-safetyOrange mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="card-hover p-12 bg-white border border-gray-100 rounded-[3rem] shadow-soft text-center flex flex-col items-center group">
+                    <div class="bg-gray-50 p-7 rounded-[2rem] mb-10 transition-colors group-hover:bg-safetyOrange/10">
+                        <i data-lucide="monitor" class="text-safetyOrange w-12 h-12"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-5">Construção de Sites</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Sites institucionais e Landing Pages focadas em conversão, utilizando as melhores práticas de SEO e acessibilidade responsivas.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="card-hover p-12 bg-white border border-gray-100 rounded-[3rem] shadow-soft text-center flex flex-col items-center group">
+                    <div class="bg-gray-50 p-7 rounded-[2rem] mb-10 transition-colors group-hover:bg-safetyOrange/10">
+                        <i data-lucide="git-merge" class="text-safetyOrange w-12 h-12"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-5">Atualização de UI/UX</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Modernização de sistemas antigos com tecnologias de ponta (React, TypeScript), trazendo frescor e performance.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="card-hover p-12 bg-white border border-gray-100 rounded-[3rem] shadow-soft text-center flex flex-col items-center group">
+                    <div class="bg-gray-50 p-7 rounded-[2rem] mb-10 transition-colors group-hover:bg-safetyOrange/10">
+                        <i data-lucide="activity" class="text-safetyOrange w-12 h-12"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-navy mb-5">Gestão Otimizada</h3>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Monitoramento de métricas, refatoração de código e melhoria contínua da performance do seu produto digital.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experiencia" class="py-32 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="text-center mb-24">
+                <span class="text-safetyOrange font-black uppercase tracking-widest text-sm mb-4 block">Carreira Profissional</span>
+                <h2 class="text-4xl md:text-6xl font-bold text-navy mb-6">Minhas Experiências</h2>
+                <div class="w-24 h-2 bg-safetyOrange mx-auto rounded-full"></div>
+            </div>
+
+            <div class="relative max-w-5xl mx-auto timeline-line">
+                <!-- Exp 4 (Current) -->
+                <div class="mb-12 relative flex flex-col md:flex-row items-center justify-between w-full">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 bg-safetyOrange w-10 h-10 rounded-full border-4 border-white shadow-lg z-10 flex items-center justify-center">
+                        <i data-lucide="check-circle" class="text-white w-5 h-5"></i>
+                    </div>
+                    <div class="w-full md:w-[45%] pl-14 md:pl-0">
+                        <div class="card-hover bg-white p-8 rounded-3xl shadow-soft border border-gray-100">
+                            <span class="text-safetyOrange font-bold text-sm block mb-2">Dez 2025 - Atual</span>
+                            <h3 class="text-2xl font-bold text-navy mb-1">Gestor de Qualidade</h3>
+                            <h4 class="text-lg font-semibold text-gray-500 mb-4">C & K Telecomunicações</h4>
+                            <p class="text-gray-600 leading-relaxed">Gerenciamento de equipes, interação estratégica com clientes e avaliação contínua de níveis de satisfação e qualidade.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exp 3 -->
+                <div class="mb-12 relative flex flex-col md:flex-row-reverse items-center justify-between w-full">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 bg-navy w-10 h-10 rounded-full border-4 border-white shadow-lg z-10 flex items-center justify-center">
+                        <i data-lucide="code" class="text-white w-5 h-5"></i>
+                    </div>
+                    <div class="w-full md:w-[45%] pl-14 md:pl-0">
+                        <div class="card-hover bg-white p-8 rounded-3xl shadow-soft border border-gray-100">
+                            <span class="text-safetyOrange font-bold text-sm block mb-2">Out 2024 - Set 2025</span>
+                            <h3 class="text-2xl font-bold text-navy mb-1">Desenvolvedor Front-end</h3>
+                            <h4 class="text-lg font-semibold text-gray-500 mb-4">Alezy Solution</h4>
+                            <p class="text-gray-600 leading-relaxed">Desenvolvimento da parte visual e interativa de sites e aplicativos, criando interfaces funcionais, responsivas e de alto desempenho.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exp 2 -->
+                <div class="mb-12 relative flex flex-col md:flex-row items-center justify-between w-full">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 bg-navy w-10 h-10 rounded-full border-4 border-white shadow-lg z-10 flex items-center justify-center">
+                        <i data-lucide="users" class="text-white w-5 h-5"></i>
+                    </div>
+                    <div class="w-full md:w-[45%] pl-14 md:pl-0">
+                        <div class="card-hover bg-white p-8 rounded-3xl shadow-soft border border-gray-100">
+                            <span class="text-safetyOrange font-bold text-sm block mb-2">Jan 2023 - Nov 2023</span>
+                            <h3 class="text-2xl font-bold text-navy mb-1">Gestor de Suporte</h3>
+                            <h4 class="text-lg font-semibold text-gray-500 mb-4">ANX Telecom</h4>
+                            <p class="text-gray-600 leading-relaxed">Coordenação de equipes de suporte técnico, garantindo eficiência operacional e resolução ágil de chamados.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exp 1 -->
+                <div class="mb-12 relative flex flex-col md:flex-row-reverse items-center justify-between w-full">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-0 md:left-1/2 md:-translate-x-1/2 bg-navy w-10 h-10 rounded-full border-4 border-white shadow-lg z-10 flex items-center justify-center">
+                        <i data-lucide="tool" class="text-white w-5 h-5"></i>
+                    </div>
+                    <div class="w-full md:w-[45%] pl-14 md:pl-0">
+                        <div class="card-hover bg-white p-8 rounded-3xl shadow-soft border border-gray-100">
+                            <span class="text-safetyOrange font-bold text-sm block mb-2">Jan 2022 - Abr 2026</span>
+                            <h3 class="text-2xl font-bold text-navy mb-1">Gestor de Reparo</h3>
+                            <h4 class="text-lg font-semibold text-gray-500 mb-4">Brisanet Telecomunicações</h4>
+                            <p class="text-gray-600 leading-relaxed">Gerenciamento especializado de equipes de suporte em campo e reparo técnico, otimizando fluxos de atendimento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Portfolio Section -->
+    <section id="projetos" class="py-32 bg-white">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8">
+                <div class="text-left">
+                    <span class="text-safetyOrange font-black uppercase tracking-widest text-sm mb-4 block">Meu Trabalho</span>
+                    <h2 class="text-4xl md:text-6xl font-bold text-navy">Projetos Recentes</h2>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-navy/5 text-navy px-5 py-2 rounded-full font-bold text-sm">React</span>
+                    <span class="bg-navy/5 text-navy px-5 py-2 rounded-full font-bold text-sm">Node.js</span>
+                    <span class="bg-navy/5 text-navy px-5 py-2 rounded-full font-bold text-sm">TypeScript</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Projeto 1 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] shadow-2xl aspect-square bg-navy">
+                    <img src="imagem/18697.jpg" alt="React App" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-10 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <p class="text-safetyOrange font-bold text-sm uppercase tracking-widest mb-2">Web Application</p>
+                        <h4 class="text-white text-2xl font-black">Dashboard Analytics</h4>
+                    </div>
+                </div>
+                <!-- Projeto 2 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] shadow-2xl aspect-square bg-navy">
+                    <img src="imagem/siterespinsive09.png" alt="E-commerce" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-10 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <p class="text-safetyOrange font-bold text-sm uppercase tracking-widest mb-2">Plataforma</p>
+                        <h4 class="text-white text-2xl font-black">Loja de Alta Escala</h4>
+                    </div>
+                </div>
+                <!-- Projeto 3 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] shadow-2xl aspect-square bg-navy">
+                    <img src="imagem/projetocastelo03.png" alt="Mobile App" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-10 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <p class="text-safetyOrange font-bold text-sm uppercase tracking-widest mb-2">PWA</p>
+                        <h4 class="text-white text-2xl font-black">App Mobile Integrado</h4>
+                    </div>
+                </div>
+                <!-- Projeto 4 -->
+                <div class="group relative overflow-hidden rounded-[2.5rem] shadow-2xl aspect-square bg-navy">
+                    <img src="imagem/18706.jpg" alt="API System" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:opacity-40">
+                    <div class="absolute inset-0 flex flex-col justify-end p-10 translate-y-8 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                        <p class="text-safetyOrange font-bold text-sm uppercase tracking-widest mb-2">Infraestrutura</p>
+                        <h4 class="text-white text-2xl font-black">Integração de APIs</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-32 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="max-w-6xl mx-auto bg-navy rounded-[4rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,51,102,0.3)] flex flex-col lg:flex-row">
+                <!-- Contact Info -->
+                <div class="lg:w-2/5 p-16 lg:p-24 text-white flex flex-col justify-between relative bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-navy">
+                    <div>
+                        <h2 class="text-5xl font-bold mb-8 leading-tight">Vamos tirar sua <br> ideia do papel?</h2>
+                        <p class="text-gray-400 mb-12 text-xl font-light leading-relaxed">
+                            Respostas rápidas, atendimento consultivo e foco total no seu sucesso.
+                        </p>
+                        <div class="space-y-10">
+                            <div class="flex items-center gap-6 group">
+                                <div class="bg-safetyOrange/20 p-4 rounded-2xl border border-safetyOrange/30 group-hover:bg-safetyOrange transition-all">
+                                    <i data-lucide="mail" class="text-safetyOrange group-hover:text-white"></i>
+                                </div>
+                                <div class="text-lg">
+                                    <p class="text-xs uppercase font-black text-gray-500 mb-1 tracking-tighter">E-mail Profissional</p>
+                                    <p class="font-bold">pedroshekinar@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6 group">
+                                <div class="bg-safetyOrange/20 p-4 rounded-2xl border border-safetyOrange/30 group-hover:bg-safetyOrange transition-all">
+                                    <i data-lucide="phone" class="text-safetyOrange group-hover:text-white"></i>
+                                </div>
+                                <div class="text-lg">
+                                    <p class="text-xs uppercase font-black text-gray-500 mb-1 tracking-tighter">WhatsApp / Ligação</p>
+                                    <p class="font-bold">(88) 99626-2802</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-6 group">
+                                <div class="bg-safetyOrange/20 p-4 rounded-2xl border border-safetyOrange/30 group-hover:bg-safetyOrange transition-all">
+                                    <i data-lucide="map-pin" class="text-safetyOrange group-hover:text-white"></i>
+                                </div>
+                                <div class="text-lg">
+                                    <p class="text-xs uppercase font-black text-gray-500 mb-1 tracking-tighter">Sediado em</p>
+                                    <p class="font-bold">Icó - CE</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- New Social Bar in Contact Card -->
+                    <div class="mt-16 flex gap-4">
+                        <a href="https://github.com/Tecdall" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/10 rounded-2xl hover:bg-safetyOrange transition-all text-white/70 hover:text-white"><i data-lucide="github"></i></a>
+                        <a href="https://www.linkedin.com/in/pedro-candido-martins-4534ab300/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/10 rounded-2xl hover:bg-safetyOrange transition-all text-white/70 hover:text-white"><i data-lucide="linkedin"></i></a>
+                        <a href="https://www.instagram.com/pcmartins0816/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/10 rounded-2xl hover:bg-safetyOrange transition-all text-white/70 hover:text-white"><i data-lucide="instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1DdyruV3UU/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/10 rounded-2xl hover:bg-safetyOrange transition-all text-white/70 hover:text-white"><i data-lucide="facebook"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:w-3/5 bg-white p-16 lg:p-24">
+                    <form id="contact-form" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-2">
+                                <label class="text-xs font-black text-navy uppercase tracking-widest">Seu Nome</label>
+                                <input type="text" placeholder="Ex: João Silva" class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-5 focus:border-safetyOrange outline-none transition-all font-medium text-navy" required>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-xs font-black text-navy uppercase tracking-widest">Seu E-mail</label>
+                                <input type="email" placeholder="email@exemplo.com" class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-5 focus:border-safetyOrange outline-none transition-all font-medium text-navy" required>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black text-navy uppercase tracking-widest">Tipo de Projeto</label>
+                            <select class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-5 focus:border-safetyOrange outline-none transition-all font-medium text-navy appearance-none cursor-pointer">
+                                <option>Novo Site Institucional</option>
+                                <option>Landing Page de Vendas</option>
+                                <option>Sistema / Web App</option>
+                                <option>Atualização de UI</option>
+                                <option>Outros</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-black text-navy uppercase tracking-widest">Mensagem</label>
+                            <textarea rows="5" placeholder="Descreva brevemente sua necessidade..." class="w-full bg-gray-50 border-2 border-gray-100 rounded-2xl px-6 py-5 focus:border-safetyOrange outline-none transition-all font-medium text-navy resize-none" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-safetyOrange hover:bg-orange-600 text-white font-black py-6 rounded-[2rem] shadow-2xl shadow-safetyOrange/30 transition-all hover:-translate-y-2 active:scale-95 text-xl uppercase tracking-widest">
+                            Enviar Proposta
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy pt-32 pb-16 text-white border-t border-white/5">
+        <div class="container mx-auto px-4 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-24">
+                <div class="md:col-span-2">
+                    <a href="#inicio" class="text-4xl font-bold tracking-tighter mb-8 inline-block js-scroll-trigger">
+                        PEDRO<span class="text-safetyOrange">MARTINS</span>
+                    </a>
+                    <p class="text-gray-400 max-w-sm text-xl font-light leading-relaxed mb-10">
+                        Comprometido com a excelência técnica e a entrega de valor real através da programação front-end de elite.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="https://github.com/Tecdall" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-2xl hover:bg-safetyOrange transition-all text-white/50 hover:text-white"><i data-lucide="github"></i></a>
+                        <a href="https://www.linkedin.com/in/pedro-candido-martins-4534ab300/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-2xl hover:bg-safetyOrange transition-all text-white/50 hover:text-white"><i data-lucide="linkedin"></i></a>
+                        <a href="https://www.instagram.com/pcmartins0816/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-2xl hover:bg-safetyOrange transition-all text-white/50 hover:text-white"><i data-lucide="instagram"></i></a>
+                        <a href="https://www.fbook.com/share/1DdyruV3/" target="_blank" rel="noopener noreferrer" class="p-4 bg-white/5 rounded-2xl hover:bg-safetyOrange transition-all text-white/50 hover:text-white"><i data-lucide="facebook"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-black mb-8 text-safetyOrange uppercase tracking-widest">Links Rápidos</h4>
+                    <ul class="space-y-6 text-gray-400 font-bold">
+                        <li><a href="#inicio" class="js-scroll-trigger hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="js-scroll-trigger hover:text-white transition-colors">Serviços</a></li>
+                        <li><a href="#experiencia" class="js-scroll-trigger hover:text-white transition-colors">Experiência</a></li>
+                        <li><a href="#projetos" class="js-scroll-trigger hover:text-white transition-colors">Portfólio</a></li>
+                        <li><a href="#contato" class="js-scroll-trigger hover:text-white transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-black mb-8 text-safetyOrange uppercase tracking-widest">Atendimento</h4>
+                    <ul class="space-y-6 text-gray-400 font-bold">
+                        <li><a href="https://wa.me/5588996262802" target="_blank" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> Suporte Direto</a></li>
+                        <li><a href="#contato" class="js-scroll-trigger hover:text-white transition-colors flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Orçamentos</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4"></i> Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-16 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-gray-500 font-bold text-sm">
+                <p>&copy; <span id="year"></span> Pedro C Martins. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                    <span>Disponível para novos desafios no Icó-CE</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Inicialização de Ícones
+        lucide.createIcons();
+
+        // Animações Iniciais
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.hero-anim').forEach(el => {
+                el.classList.remove('opacity-0', 'translate-y-4');
+                el.classList.add('opacity-100', 'translate-y-0');
+            });
+        });
+
+        // Seleção de Elementos Principais
+        const btnMobile = document.getElementById('btn-mobile');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconMenu = document.getElementById('icon-menu');
+        const header = document.getElementById('main-header');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        let menuOpen = false;
+
+        // Função de Toggle do Menu Mobile
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.add('opacity-100', 'translate-y-0');
+                    mobileMenu.classList.remove('opacity-0', '-translate-y-4');
+                }, 10);
+                iconMenu.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('opacity-0', '-translate-y-4');
+                mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                setTimeout(() => mobileMenu.classList.add('hidden'), 300);
+                iconMenu.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        btnMobile.addEventListener('click', toggleMenu);
+
+        // --- INTERLIGAÇÃO VIA JAVASCRIPT ---
+
+        // Função Universal de Scroll Suave
+        function scrollToSection(targetId) {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                // Se o menu estiver aberto, fecha antes de scrollar
+                if (menuOpen) toggleMenu();
+
+                // Utiliza a API nativa que respeita o scroll-margin-top do CSS
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Listener Global para Links Internos
+        document.addEventListener('click', (e) => {
+            // Verifica se o clique foi em um elemento que é um link interno ou está dentro de um acionador de scroll
+            const trigger = e.target.closest('a[href^="#"]') || e.target.closest('.js-scroll-trigger');
+            
+            if (trigger) {
+                const href = trigger.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    scrollToSection(href);
+                }
+            }
+        });
+
+        // Scroll Spy: Destaca o menu baseado na posição do scroll
+        window.addEventListener('scroll', () => {
+            // Efeito de Vidro no Header
+            if (window.scrollY > 80) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Lógica do Scroll Spy
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // Ano Atual
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Manipulação de Formulário
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = contactForm.querySelector('button');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Enviando...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('Obrigado pelo interesse, Pedro C Martins recebeu sua mensagem e retornará em breve!');
+                contactForm.reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
